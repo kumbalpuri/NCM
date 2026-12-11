@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Remap primary accent scale to Standard SAP Brand Blue (SAP Fiori Quartz / Horizon) */
+  --color-amber-50: #ebf5fe;
+  --color-amber-100: #d1e8ff;
+  --color-amber-200: #a6d2ff;
+  --color-amber-300: #6bb5ff;
+  --color-amber-400: #4db1ff;
+  --color-amber-500: #0a6ed1;
+  --color-amber-600: #0854a0;
+  --color-amber-700: #063e78;
+  --color-amber-800: #042b54;
+  --color-amber-900: #032040;
+  --color-amber-950: #021429;
+
+  /* Remap neutral slate scale to SAP Quartz Cool Gray / Charcoal */
+  --color-slate-50: #f5f6f7;
+  --color-slate-100: #edeff0;
+  --color-slate-200: #d9d9d9;
+  --color-slate-300: #b8bec5;
+  --color-slate-400: #89919a;
+  --color-slate-500: #6a6d70;
+  --color-slate-600: #515559;
+  --color-slate-700: #32363a;
+  --color-slate-800: #29313a;
+  --color-slate-900: #1c2228;
+  --color-slate-950: #12171c;
+}
+
+:root {
+  --sap-shell-bg: #354a5f;
+  --sap-shell-border: #283848;
+  --sap-shell-text: #ffffff;
+  --sap-canvas-bg: #f5f6f7;
+  --sap-surface-bg: #ffffff;
+  --sap-header-bg: #f2f2f2;
+  --sap-border: #d9d9d9;
+  --sap-grid-line: #e5e5e5;
+  --sap-brand: #0a6ed1;
+  --sap-brand-hover: #0854a0;
+  --sap-brand-selected: #e5f0fa;
+  --sap-text-primary: #32363a;
+  --sap-text-muted: #6a6d70;
+  --sap-positive: #107e3e;
+  --sap-critical: #e9730c;
+  --sap-negative: #bb0000;
+}
+
+.dark {
+  --sap-shell-bg: #1d2d3e;
+  --sap-shell-border: #2e3b4e;
+  --sap-shell-text: #eaecee;
+  --sap-canvas-bg: #12171c;
+  --sap-surface-bg: #1c2228;
+  --sap-header-bg: #232b32;
+  --sap-border: #2e3742;
+  --sap-grid-line: #262f38;
+  --sap-brand: #4db1ff;
+  --sap-brand-hover: #0a6ed1;
+  --sap-brand-selected: rgba(10, 110, 209, 0.24);
+  --sap-text-primary: #eaecee;
+  --sap-text-muted: #9aa2aa;
+  --sap-positive: #36a41d;
+  --sap-critical: #f58b00;
+  --sap-negative: #ff4545;
+}
+
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', '72', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background-color: var(--sap-canvas-bg);
+    color: var(--sap-text-primary);
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Ensure primary SAP Emphasized buttons always render crisp white text */
+  .bg-amber-500.text-slate-950 {
+    color: #ffffff;
+  }
+}
+
+/* Standard SAP ALV Grid Table Styling */
+.sap-alv-table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 12px;
+}
+
+.sap-alv-table th {
+  background-color: var(--sap-header-bg);
+  color: var(--sap-text-primary);
+  font-weight: 600;
+  border-bottom: 1px solid var(--sap-border);
+  border-right: 1px solid var(--sap-grid-line);
+  padding: 7px 10px;
+  text-align: left;
+  user-select: none;
+}
+
+.sap-alv-table th:last-child {
+  border-right: none;
+}
+
+.sap-alv-table td {
+  border-bottom: 1px solid var(--sap-grid-line);
+  border-right: 1px solid var(--sap-grid-line);
+  padding: 6px 10px;
+  vertical-align: middle;
+}
+
+.sap-alv-table td:last-child {
+  border-right: none;
+}
+
+.sap-alv-table tbody tr:nth-child(even):not(.sap-row-selected):not(.sap-row-breach) {
+  background-color: rgba(137, 145, 154, 0.04);
+}
+
+.sap-alv-table tbody tr:hover:not(.sap-row-selected) {
+  background-color: rgba(10, 110, 209, 0.06);
+}
+
+.sap-row-selected {
+  background-color: var(--sap-brand-selected) !important;
+}
+
+/* Custom SAP Fiori scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--sap-canvas-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: #89919a;
+  border-radius: 0px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #6a6d70;
+}

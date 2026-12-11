@@ -1,0 +1,6 @@
+{
+  "name": "VORTEX NCM — Automated Non-Conformity Tracking & Gate",
+  "description": "Automated Non-Conformity Material (NCM) quarantine tracking, QR code inward/exit scanning, real-time inventory ageing prevention, CFT disposition workflow, and mandatory Quality sign-off.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
